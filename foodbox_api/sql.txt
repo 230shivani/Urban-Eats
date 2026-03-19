@@ -1,0 +1,24 @@
+################# Migration from LOCAL to DEV ##############################
+
+Change 1 - Date - DONE / DUE
+
+################# Migration from DEV to PROD ##############################
+
+Change 1 - Date - DONE / DUE
+
+#########################################################################
+
+
+Query No 1.1
+CREATE TABLE blogs (
+    blogid INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    blogtext TEXT NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    blog_img VARCHAR(255) DEFAULT 'uploads/blogs/default.png',
+    tags VARCHAR(255),
+    category_name VARCHAR(255),
+    isactive TINYINT(2) DEFAULT 2,
+    created_on DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_on DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
