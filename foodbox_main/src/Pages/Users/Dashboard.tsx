@@ -42,7 +42,7 @@ interface RawOrderRow {
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+  //const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   // Fetch structured orders
   const fetchStructuredOrders = async (userId: string): Promise<Order[]> => {

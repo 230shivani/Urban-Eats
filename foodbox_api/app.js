@@ -124,12 +124,13 @@ app.use('/uploads/dishes', express.static(path.join(__dirname, 'uploads/dishes')
 app.listen(process.env.PORT || 4000, function () {
   console.log("App running on port 4000.");
 
-  db.connect(function (err) {
-    if (err) {
-      console.log("db connection error", err);
-    } else {
-      console.log("DB Connection successful");
-    }
-  });
+db.getConnection((err, connection) => {
+  if (err) {
+    console.error("DB connection failed:", err);
+  } else {
+    console.log("DB Connection successful");
+    connection.release(); 
+  }
+});
 });
 
