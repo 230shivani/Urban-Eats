@@ -1,17 +1,9 @@
 const mysql = require('mysql2');
+require('dotenv').config();
 
-//DEV/LOCAL
 module.exports = mysql.createConnection({
-    host: '162.241.85.140',
-    user: 'codeapzu_foodbox',
-    password: 'foodboxadmin',
-    database: 'codeapzu_foodbox'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 });
-
-//PROD
-// module.exports = mysql.createConnection({
-//     host: 'localhost',
-//     user: 'hashfdjq_',
-//     password: '',
-//     database: ''
-// });
